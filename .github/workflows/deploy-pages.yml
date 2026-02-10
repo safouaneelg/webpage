@@ -27,6 +27,8 @@ jobs:
       # For a plain static site, this is enough:
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       # Upload EVERYTHING from the repo root (includes index.html + assets/)
       - name: Upload artifact
