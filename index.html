@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safouane El Ghazouali — Data Scientist Researcher</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Tailwind config -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["ui-sans-serif", "system-ui", "Inter", "Segoe UI", "Roboto", "Helvetica", "Arial"],
+            mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New"],
+          },
+          keyframes: {
+            floaty: { "0%,100%": { transform: "translateY(0px)" }, "50%": { transform: "translateY(-10px)" } },
+            glow: {
+              "0%,100%": { opacity: 0.35, transform: "scale(1)" },
+              "50%": { opacity: 0.55, transform: "scale(1.05)" },
+            },
+          },
+          animation: {
+            floaty: "floaty 6s ease-in-out infinite",
+            glow: "glow 8s ease-in-out infinite",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle grid + glow background */
+    .bg-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148,163,184,0.18) 1px, transparent 0);
+      background-size: 26px 26px;
+    }
+    .glass {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.35);
+    }
+    .glass-light {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Light theme overrides for Tailwind utility classes */
+    :root:not(.dark) .text-slate-100 { color: #0f172a !important; }
+    :root:not(.dark) .text-slate-200 { color: #334155 !important; }
+    :root:not(.dark) .text-slate-300 { color: #475569 !important; }
+    :root:not(.dark) .text-slate-400 { color: #64748b !important; }
+
+    :root:not(.dark) .border-white\/10 { border-color: rgba(148, 163, 184, 0.5) !important; }
+    :root:not(.dark) .border-white\/15 { border-color: rgba(148, 163, 184, 0.55) !important; }
+
+    :root:not(.dark) .bg-white\/5 { background: rgba(255, 255, 255, 0.85) !important; }
+    :root:not(.dark) .bg-white\/10 { background: rgba(255, 255, 255, 0.9) !important; }
+    :root:not(.dark) .bg-slate-900\/40 { background: rgba(255, 255, 255, 0.8) !important; }
+    :root:not(.dark) .bg-slate-950\/50 { background: rgba(255, 255, 255, 0.75) !important; }
+    :root:not(.dark) .bg-slate-950 { background: #f8fafc !important; }
+    :root:not(.dark) .bg-slate-900 { background: #e2e8f0 !important; }
+    :root:not(.dark) .bg-slate-800 { background: #e2e8f0 !important; }
+  </style>
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Top gradient glow -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl animate-glow"></div>
+    <div class="absolute top-40 -right-24 h-[520px] w-[520px] rounded-full bg-fuchsia-500/15 blur-3xl animate-glow"></div>
+    <div class="absolute bottom-0 left-0 h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-3xl animate-glow"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="#top" class="flex items-center gap-2">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
+          <i data-feather="cpu" class="h-4 w-4"></i>
+        </span>
+        <div class="leading-tight">
+          <div class="font-semibold">Safouane El Ghazouali</div>
+          <div class="text-xs text-slate-300">Data Scientist Researcher</div>
+        </div>
+      </a>
+
+      <div class="hidden items-center gap-5 md:flex text-sm text-slate-200">
+        <a class="hover:text-white" href="#about">About</a>
+        <a class="hover:text-white" href="#experience">Experience</a>
+        <a class="hover:text-white" href="#projects">Projects</a>
+        <a class="hover:text-white" href="#publications">Publications</a>
+        <a class="hover:text-white" href="#teaching">Teaching</a>
+        <a class="hover:text-white" href="#contact">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeBtn"
+          class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10"
+          aria-label="Toggle theme">
+          <span class="inline-flex items-center gap-2">
+            <i data-feather="moon" class="h-4 w-4"></i>
+            <span class="hidden sm:inline">Theme</span>
+          </span>
+        </button>
+
+        <a id="downloadBtn" href="#"
+          class="rounded-xl bg-indigo-500 px-3 py-2 text-sm font-semibold hover:bg-indigo-400">
+          Download CV
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4">
+    <!-- HERO -->
+    <section class="relative py-10 md:py-16">
+      <div class="absolute inset-0 -z-10 bg-grid opacity-30"></div>
+
+      <div class="grid items-center gap-8 md:grid-cols-[1.35fr_0.65fr]">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+            Senior Postdoctoral · Computer Vision · LLMs · RAG
+          </div>
+
+          <h1 class="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
+            Building practical AI systems for vision, language, and real-world deployment.
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-slate-200 leading-relaxed">
+            Senior Postdoctoral researcher in Data Science (military + applied AI), lecturer at HSLU, with a PhD in AI applied to metrology.
+            Experienced in CV (detection/segmentation/3D), LLM fine-tuning, and RAG/Graph-RAG pipelines. 
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a id="ctaEmail" href="#contact"
+               class="rounded-xl bg-white text-slate-900 px-4 py-2 font-semibold hover:bg-slate-100">
+              Contact
+            </a>
+            <a id="ctaGithub" href="#" target="_blank" rel="noreferrer"
+               class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-semibold hover:bg-white/10">
+              GitHub
+            </a>
+            <a id="ctaScholar" href="#" target="_blank" rel="noreferrer"
+               class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-semibold hover:bg-white/10">
+              Google Scholar
+            </a>
+            <a id="ctaLinkedIn" href="#" target="_blank" rel="noreferrer"
+               class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-semibold hover:bg-white/10">
+              LinkedIn
+            </a>
+          </div>
+
+          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-slate-300">Focus</div>
+              <div class="mt-1 font-semibold">Innovation · R&D · Machine/Deep Learning · Computer Vision · Large Language Models · Multimodal architectures (VLMs) · RAG pipeline · Solution architecturing</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-slate-300">Domains</div>
+              <div class="mt-1 font-semibold">Applied mathematics · Defense · Training/Finetuning · Metrology · Medical · Building Neural Architectures</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs text-slate-300">Tooling</div>
+              <div class="mt-1 font-semibold">Python programming · Git · Cloud computing · Agentic AI · PyTorch · Transformers · HuggingFace · Keras · Matplotlib · SQL · Flask · FastAPI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile card -->
+        <div class="md:justify-self-end">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-slate-300">Based in</div>
+                <div class="font-semibold">Berne, Switzerland</div>
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs">
+                <i data-feather="check-circle" class="h-4 w-4 text-emerald-300"></i>
+                Available
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-slate-900/40 p-4">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-800">
+                <img src="assets/profile.jpg" alt="Safouane El Ghazouali" class="h-full w-full object-cover" />
+              </div>
+
+              <div class="mt-4 grid gap-2 text-sm">
+                <a id="linkEmail" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#">
+                  <i data-feather="mail" class="h-4 w-4"></i>
+                  <span id="emailText">email</span>
+                </a>
+                <a id="linkOrcid" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+                  <i data-feather="hash" class="h-4 w-4"></i>
+                  <span>ORCID</span>
+                </a>
+                <a id="linkHF" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+                  <i data-feather="layers" class="h-4 w-4"></i>
+                  <span>Hugging Face</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-slate-300 leading-relaxed">
+              Tip: put your images in an <span class="font-mono">assets/</span> folder and update the paths in the DATA block below.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-10">
+      <h2 class="text-2xl font-bold">About</h2>
+      <p id="aboutText" class="mt-3 max-w-3xl text-slate-200 leading-relaxed"></p>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2 text-slate-100 font-semibold">
+            <i data-feather="zap" class="h-4 w-4"></i> Strengths
+          </div>
+          <ul id="strengths" class="mt-3 space-y-2 text-sm text-slate-200"></ul>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2 text-slate-100 font-semibold">
+            <i data-feather="tool" class="h-4 w-4"></i> Skills
+          </div>
+          <div id="skills" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2 text-slate-100 font-semibold">
+            <i data-feather="award" class="h-4 w-4"></i> Research interests
+          </div>
+          <ul id="interests" class="mt-3 space-y-2 text-sm text-slate-200"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-10">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-bold">Experience</h2>
+        <div class="text-sm text-slate-300">Selected highlights</div>
+      </div>
+
+      <div id="experienceList" class="mt-6 grid gap-4"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-10">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-bold">Projects</h2>
+        <div class="text-sm text-slate-300">Open-source & applied demos</div>
+      </div>
+
+      <div class="mt-6 grid gap-4">
+        <details open class="group rounded-2xl border border-white/10 bg-white/5 p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-3 text-lg font-semibold">
+            <span>Large language models (LLM)</span>
+            <span class="text-sm text-slate-300 group-open:rotate-90 transition">›</span>
+          </summary>
+          <div id="projectGridLLM" class="mt-4 grid gap-4 md:grid-cols-1"></div>
+        </details>
+        <details open class="group rounded-2xl border border-white/10 bg-white/5 p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-3 text-lg font-semibold">
+            <span>Computer Vision (CV)</span>
+            <span class="text-sm text-slate-300 group-open:rotate-90 transition">›</span>
+          </summary>
+          <div id="projectGridCV" class="mt-4 grid gap-4 md:grid-cols-1"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="py-10">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-bold">Selected publications</h2>
+        <a id="pubAllLink" class="text-sm text-indigo-300 hover:text-indigo-200" href="#" target="_blank" rel="noreferrer">
+          View all on Google Scholar →
+        </a>
+      </div>
+
+      <div id="pubList" class="mt-6 grid gap-4"></div>
+
+      <p class="mt-4 text-xs text-slate-400">
+        Note: this list is “selected”; you can add more items in the DATA block.
+      </p>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="py-10">
+      <h2 class="text-2xl font-bold">Teaching & supervision</h2>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2 font-semibold">
+            <i data-feather="book-open" class="h-4 w-4"></i> Teaching
+          </div>
+          <ul id="teachingList" class="mt-3 space-y-2 text-sm text-slate-200"></ul>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center gap-2 font-semibold">
+            <i data-feather="users" class="h-4 w-4"></i> Supervision & workshops
+          </div>
+          <ul id="supervisionList" class="mt-3 space-y-2 text-sm text-slate-200"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-10">
+      <h2 class="text-2xl font-bold">Contact</h2>
+
+      <div class="mt-6 grid gap-4">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h3 class="font-semibold">Links</h3>
+          <div class="mt-3 grid gap-2 text-sm">
+            <a id="contactEmailLink" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#">
+              <i data-feather="mail" class="h-4 w-4"></i> <span id="contactEmailText"></span>
+            </a>
+            <a id="contactGithubLink" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+              <i data-feather="github" class="h-4 w-4"></i> GitHub
+            </a>
+            <a id="contactScholarLink" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+              <i data-feather="file-text" class="h-4 w-4"></i> Google Scholar
+            </a>
+            <a id="contactLinkedInLink" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+              <i data-feather="linkedin" class="h-4 w-4"></i> LinkedIn
+            </a>
+            <a id="contactHFLink" class="flex items-center gap-2 text-slate-200 hover:text-white" href="#" target="_blank" rel="noreferrer">
+              <i data-feather="layers" class="h-4 w-4"></i> HuggingFace
+            </a>
+          </div>
+
+          <div class="mt-5 rounded-xl border border-white/10 bg-slate-900/40 p-4">
+            <div class="text-xs text-slate-300">Location</div>
+            <div class="text-sm font-semibold">Biel/Bienne, Berne Canton, Switzerland</div>
+            <div class="mt-3 text-xs text-slate-300">Citizenship</div>
+            <div class="text-sm font-semibold">French · Work Permit B</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-10 text-center text-xs text-slate-400">
+      <div>© <span id="year"></span> Safouane El Ghazouali</div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================
+    // DATA: EDIT ME
+    // =========================
+    const DATA = {
+      name: "Safouane El Ghazouali",
+      title: "Data Scientist Researcher",
+      email: "safouane.elghazouali@gmail.com",
+      github: "https://github.com/safouaneelg",
+      huggingface: "https://huggingface.co/safouaneelg",
+      orcid: "https://orcid.org/0000-0002-5403-3911",
+      scholar: "https://scholar.google.com/citations?hl=fr&user=7cY2IUwAAAAJ",
+      // LinkedIn appears publicly under this handle:
+      linkedin: "https://ch.linkedin.com/in/safouane-el",
+
+      // Put your CV PDF in your repo and set this path (example: "assets/SafouaneCV2.pdf")
+      cvDownloadPath: "assets/SafouaneCV2.pdf",
+
+      about:
+        "Senior Postdoctoral researcher in Data Science applied to defense and applied AI, collaborating with armasuisse W+T (Competence Center for Artificial Intelligence and Simulation). I combine experience in metrology, robotics, statistics, and scalable ML systems. My work spans computer vision (detection/segmentation/3D), vision-language models, LLM fine-tuning, and RAG/Graph-RAG pipelines, with open-source tools for dataset creation and real-time demos. Working also as Part-time lecturer at HSLU for modules involving computer vision (Neural network, Transformers, Computer vision introduction) and multi modal architectures.",
+
+      strengths: [
+        "Designing + validating neural architectures (CV + LLMs)",
+        "End-to-end pipelines: data → training → evaluation → deployment",
+        "Dataset creation acceleration (auto-labeling, QA, tooling)",
+        "Interdisciplinary collaboration (research ↔ product ↔ stakeholders)",
+      ],
+
+      skills: [
+        "Python", "PyTorch", "Transformers", "OpenCV", "TensorFlow",
+        "LLM Fine-tuning (SFT/DPO)", "RAG / Graph-RAG",
+        "Flask / FastAPI", "SQL", "JavaScript",
+        "Detection (YOLO/DETR)", "Segmentation (UNet/Swin)", "3D Vision",
+        "Ollama", "Unsloth",
+      ],
+
+      interests: [
+        "Large + Vision Language Models: continued pretraining, fine-tuning, reducing hallucinations via knowledge graphs",
+        "Domain adaptation and generative modeling for specialized imaging",
+        "Vision modeling: detection / segmentation / classification with strong evaluation & post-processing",
+        "Educational AI: leveraging LLM/CV advances for VR/AR learning environments",
+      ],
+
+      experience: [
+        {
+          role: "Postdoctoral Researcher",
+          org: "TOELT AI",
+          where: "Winterthur, Switzerland",
+          dates: "2023 — Present",
+          bullets: [
+            "Lecturer at HSLU: transformers in vision (classification, detection, segmentation) with hands-on PyTorch/Transformers workflows.",
+            "Built RAG + Graph-RAG pipelines for armasuisse documentation; benchmarked continued pretraining across multiple LLM families.",
+            "Fine-tuned an 8B model (SFT + DPO) for domain adaptation and reasoning; shipped a Flask demo app.",
+            "Created VisioFirm: open-source auto-labeling using zero-shot detection + segmentation (GroundingDINO, SAM, CLIP-style flows).",
+            "Developed domain adaptation (IR→RGB) and patient-tracking approaches using thermal + RGB imagery (Innosuisse Photonics Booster).",
+            "Built real-time aircraft detection/classification/segmentation models and demo deployments.",
+          ],
+        },
+        {
+          role: "Ph.D. Researcher",
+          org: "HESAM Université / LNE (French National Metrology Lab)",
+          where: "France",
+          dates: "2018 — 2022",
+          bullets: [
+            "Designed a contactless 3D scanning system for large-volume metrology, with calibration protocols and documentation.",
+            "Published FusionVision-style multi-agent pipelines for detection, segmentation, and 3D reconstruction from RGB-D.",
+            "Contributed to robotics + structured light / stereo triangulation systems for 3D scanning and calibration.",
+          ],
+        },
+      ],
+
+      projects: [
+        {
+          name: "VisioFirm",
+          desc: "Cross-platform AI-assisted annotation tool for classification, detection, oriented boxes, segmentation, and video. It accelerates labeling with pre-annotation using YOLO, SAM2, and GroundingDINO plus tracking/propagation for video sequences, then exports to common formats like YOLO/COCO.",
+          details: "Built for fast, browser-based workflows with a FastAPI backend and a Python API for large-scale dataset preparation.",
+          link: "https://github.com/OschAI/VisioFirm",
+          tags: ["CV", "Data tooling", "Auto-labeling"],
+          area: "CV",
+          media: { type: "image", src: "assets/Visiofirm/VISIOFIRM-AIpreannotator-demo.gif", alt: "VisioFirm demo" },
+        },
+        {
+          name: "FusionVision",
+          desc: "FusionVision fuses Intel RealSense RGB-D, YOLO detection, and FastSAM segmentation to isolate objects and reconstruct 3D point clouds in real time. The pipeline integrates depth processing and point-cloud post-processing to improve 3D localization and scene understanding.",
+          details: "Includes end-to-end scripts and demos for live RGB-D pipelines and 3D reconstruction.",
+          link: "https://github.com/safouaneelg/FusionVision",
+          tags: ["3D Vision", "YOLO", "Point Clouds"],
+          area: "CV",
+          media: { type: "image", src: "assets/FusionVision/FusionVisionPipeline.gif", alt: "FusionVision pipeline" },
+        },
+        {
+          name: "Copula Similarity (CSIM)",
+          desc: "CSIM is a copula-based image similarity metric designed to be sensitive to local changes while remaining efficient. It models dependencies between pixel values using Gaussian copulas, making it useful for fine-grained comparisons in medical imaging and other high-precision domains.",
+          details: "Provides reference implementations and experiments comparing against standard image-quality metrics.",
+          link: "https://github.com/safouaneelg/copulasimilarity",
+          tags: ["Metrics", "Medical imaging", "Research"],
+          area: "CV",
+          media: { type: "image", src: "assets/CSIM/brain_mri.gif", alt: "CSIM example" },
+        },
+        {
+          name: "Apertus RAG Demo",
+          desc: "Interactive web app to explore and compare RAG behavior across Apertus base models and fine-tuned variants. It provides a ready-to-use web UI for testing multiple Apertus checkpoints and comparing responses side-by-side.",
+          details: "Includes fine-tuned model variants on Math-Step-DPO-10K, AQUA-RAT, and GSM8K to quickly benchmark reasoning behavior.",
+          link: "https://github.com/safouaneelg/Apertus-RAG",
+          tags: ["LLMs", "RAG", "Flask"],
+          area: "LLM",
+          media: { type: "image", src: "assets/Apertus-RAG/rag_apertus_test.gif", alt: "Apertus RAG demo" },
+        },
+        {
+          name: "gpt-oss-20b DPO UltraFeedback",
+          desc: "DPO fine-tuned version of `openai/gpt-oss-20b` using the UltraFeedback binarized preference dataset to improve alignment and instruction-following. Released as a LoRA-based fine-tune with training details and usage notes in the model card.",
+          details: "Focuses on preference optimization between chosen and rejected responses.",
+          link: "https://huggingface.co/safouaneelg/gpt-oss-20b_DPO_ultrafeedback",
+          tags: ["LLM", "DPO", "UltraFeedback"],
+          area: "LLM",
+        },
+        {
+          name: "SmolLM3-3B SFT (FineWeb-EDU subset)",
+          desc: "Supervised fine-tuning of `HuggingFaceTB/SmolLM3-3B` on a 20K subset of FineWeb-Edu to improve educational Q&A and explanations. Released as a LoRA-based fine-tune with training configuration and evaluation notes in the model card.",
+          details: "Targets lightweight instruction tuning for small models.",
+          link: "https://huggingface.co/safouaneelg/SmolLM3-3B_SFT_20K-subset-fineweb-edu",
+          tags: ["LLM", "SFT", "FineWeb-EDU"],
+          area: "LLM",
+        },
+        {
+          name: "Apertus-8B-Instruct-2509 Math-Step DPO",
+          desc: "Apertus-8B-Instruct fine-tuned via DPO on Math-Step-DPO-10K to strengthen step-by-step reasoning for math-focused prompts.",
+          details: "Uses preference pairs from the Math-Step-DPO-10K dataset for training.",
+          link: "https://huggingface.co/safouaneelg/Apertus-8B-Instruct-2509-Math-Step-DPO-10K",
+          tags: ["LLM", "DPO", "Math"],
+          area: "LLM",
+        },
+        {
+          name: "Apertus-8B-Instruct-2509 AQUA-RAT SFT",
+          desc: "Apertus-8B-Instruct fine-tuned on the AQUA-RAT dataset to improve quantitative reasoning and rationales.",
+          details: "Targets multi-choice math problems that require explanation.",
+          link: "https://huggingface.co/safouaneelg/Apertus-8B-Instruct-2509-AQUA-RAT-SFT",
+          tags: ["LLM", "SFT", "AQUA-RAT"],
+          area: "LLM",
+        },
+        {
+          name: "Apertus-8B-Instruct-2509 GSM8K SFT",
+          desc: "Apertus-8B-Instruct fine-tuned on GSM8K for grade-school math word problems.",
+          details: "Intended to boost arithmetic reasoning reliability on GSM8K-style questions.",
+          link: "https://huggingface.co/safouaneelg/Apertus-8B-Instruct-2509-GSM8k-SFT",
+          tags: ["LLM", "SFT", "GSM8K"],
+          area: "LLM",
+        },
+        {
+          name: "ZeroShot-Reasoning",
+          desc: "Interactive web app for visualizing zero-shot reasoning strategies (Chain-of-Thought, Tree-of-Thought, Graph-of-Thought) using FastAPI and Ollama. It renders structured reasoning as live graphs so you can explore how prompts influence reasoning behavior.",
+          details: "Includes a demo UI and utilities for testing different zero-shot reasoning strategies.",
+          link: "https://github.com/safouaneelg/zeroshot-reasoning",
+          tags: ["LLM", "Reasoning", "Evaluation"],
+          area: "LLM",
+          media: { type: "image", src: "assets/ZS-Reasoning/demonstrator2.gif", alt: "ZeroShot-Reasoning demo" },
+        },
+        {
+          name: "Cloud Segmentation Comparative",
+          desc: "Official implementation of the BenchCloudVision study, providing a comparative benchmark for cloud detection and segmentation in remote sensing imagery. The repo aggregates algorithms, datasets, and evaluation routines for consistent comparisons.",
+          details: "Includes experiment scripts and a study of efficiency and reliability across cloud-detection approaches.",
+          link: "https://github.com/toelt-llc/cloud_segmentation_comparative",
+          tags: ["CV", "Segmentation", "Benchmark"],
+          area: "CV",
+        },
+        {
+          name: "FlightScope Bench",
+          desc: "Benchmark suite for aircraft detection in satellite imagery, based on the FlightScope comparative study. It evaluates multiple detectors (e.g., Faster R-CNN, DETR, SSD, RTMDet, RetinaNet, CenterNet, YOLOv5/YOLOv8) on aerial datasets with shared protocols.",
+          details: "Includes evaluation notebooks, result visualizations, and dataset references for consistent benchmarking.",
+          link: "https://github.com/toelt-llc/FlightScope_Bench",
+          tags: ["CV", "Remote sensing", "Benchmark"],
+          area: "CV",
+          media: { type: "image", src: "assets/FlightScope/flightscope_graphical.png", alt: "FlightScope benchmark overview" },
+        },
+        {
+          name: "Talk2FastVLM",
+          desc: "Flask web app for real-time interaction with the FastVLM-0.5B model on CPU via ONNX. It supports webcam input, voice or text prompts, and streamed responses for fast multimodal captioning and interaction.",
+          details: "Companion Hugging Face Space is available for a live demo of the app.",
+          link: "https://github.com/safouaneelg/Talk2FastVLM",
+          tags: ["VLM", "Demo", "Hugging Face Space"],
+          area: "CV",
+          refs: [
+            { label: "Space", url: "https://huggingface.co/spaces/safouaneelg/Talk2FastVLM" }
+          ],
+        },
+        {
+          name: "SRT2I",
+          desc: "Research code accompanying the paper on a class-conditional self-reward mechanism for improved text-to-image models. The repo implements the self-rewarding pipeline where diffusion models learn from their own generated outputs to improve image quality and prompt following.",
+          details: "Includes training and evaluation artifacts plus visual examples of the self-rewarding mechanism.",
+          link: "https://github.com/safouaneelg/SRT2I",
+          tags: ["CV", "Research", "arXiv"],
+          area: "CV",
+          media: { type: "image", src: "assets/SRT2I/T2I_selfrewarding_mechanism.gif", alt: "SRT2I mechanism" },
+          refs: [
+            { label: "arXiv", url: "https://arxiv.org/abs/2405.13473" }
+          ],
+        },
+      ],
+
+      // “Selected publications” from public sources (you can add more)
+      publications: [
+        {
+          title: "FusionVision: A Comprehensive Approach of 3D Object Reconstruction and Segmentation from RGB-D Cameras Using YOLO and Fast Segment Anything",
+          venue: "Sensors (2024)",
+          link: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11086350/",
+          note: "YOLO, Detection, Segment Anything, RGBD",
+        },
+        {
+          title: "FlightScope: An Experimental Comparative Review of Aircraft Detection Algorithms in Satellite Imagery",
+          venue: "Remote Sensing (2024)",
+          link: "https://www.mdpi.com/2072-4292/16/24/4715",
+          note: "Comparative evaluation work (aircraft/satellite context), Aircraft, Detection, YOLO, SSD, DETR, GroundingDINO, Remote sensing",
+        },
+        {
+          title: "Optimised calibration of machine vision system for close range photogrammetry based on machine learning",
+          venue: "Journal of King Saud University – Engineering Sciences (2022)",
+          link: "https://www.sciencedirect.com/science/article/pii/S1319157822002178",
+          note: "Camera calibration, metrology, Machine learning, Polynomial regression",
+        },
+        {
+          title: "BenchCloudVision: A Benchmark Analysis of Deep Learning Approaches for Cloud Detection and Segmentation in Remote Sensing Imagery",
+          venue: "Journal of King Saud University – Engineering Sciences (2022)",
+          link: "https://arxiv.org/abs/2402.13918",
+          note: "Remote sensing, ",
+        },
+        {
+          title: "VisioFirm: Cross-Platform AI-assisted Annotation Tool for Computer Vision",
+          venue: "arXiv:2509.04180",
+          link: "https://arxiv.org/abs/2509.04180",
+          note: "Annotation, detection, segmentation, classification, video tracking, video segmentation",
+        },
+      ],
+
+      teaching: [
+        "HSLU lecturer: Vision Transformers for classification/detection/segmentation (hands-on).",
+        "Workshops on deep learning & computer vision (PyTorch, YOLO, UNet).",
+      ],
+
+      supervision: [
+        "Co-supervised PhD work in MRI analysis (segmentation + classification).",
+        "Guided PhD students on hallucination reduction (LLMs) and Siamese network applications.",
+        "Supervised Master’s & Bachelor’s projects in segmentation, VLMs, and medical imaging.",
+      ],
+    };
+
+    // =========================
+    // Helpers (safe DOM)
+    // =========================
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    function badge(text) {
+      const span = document.createElement("span");
+      span.className =
+        "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-200";
+      span.textContent = text;
+      return span;
+    }
+
+    function li(text) {
+      const item = document.createElement("li");
+      item.className = "flex gap-2";
+      item.innerHTML = `<span class="mt-2 h-1.5 w-1.5 rounded-full bg-indigo-300 shrink-0"></span><span>${esc(text)}</span>`;
+      return item;
+    }
+
+    // =========================
+    // Render
+    // =========================
+    function render() {
+      // Links/buttons
+      el("ctaGithub").href = DATA.github;
+      el("ctaScholar").href = DATA.scholar;
+      el("ctaLinkedIn").href = DATA.linkedin;
+
+      el("linkEmail").href = `mailto:${DATA.email}`;
+      el("emailText").textContent = DATA.email;
+
+      el("linkOrcid").href = DATA.orcid;
+      el("linkHF").href = DATA.huggingface;
+
+      el("downloadBtn").href = DATA.cvDownloadPath;
+
+      el("contactEmailLink").href = `mailto:${DATA.email}`;
+      el("contactEmailText").textContent = DATA.email;
+      el("contactGithubLink").href = DATA.github;
+      el("contactScholarLink").href = DATA.scholar;
+      el("contactLinkedInLink").href = DATA.linkedin;
+      el("contactHFLink").href = DATA.huggingface;
+
+      // About
+      el("aboutText").textContent = DATA.about;
+
+      // Strengths
+      const strengths = el("strengths");
+      strengths.innerHTML = "";
+      DATA.strengths.forEach((s) => strengths.appendChild(li(s)));
+
+      // Skills badges
+      const skills = el("skills");
+      skills.innerHTML = "";
+      DATA.skills.forEach((s) => skills.appendChild(badge(s)));
+
+      // Interests
+      const interests = el("interests");
+      interests.innerHTML = "";
+      DATA.interests.forEach((s) => interests.appendChild(li(s)));
+
+      // Experience cards
+      const exp = el("experienceList");
+      exp.innerHTML = "";
+      DATA.experience.forEach((job) => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-white/10 bg-white/5 p-5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="text-lg font-semibold">${esc(job.role)}</div>
+              <div class="text-sm text-slate-300">${esc(job.org)} · ${esc(job.where)}</div>
+            </div>
+            <div class="text-sm text-slate-300">${esc(job.dates)}</div>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-200"></ul>
+        `;
+        const ul = card.querySelector("ul");
+        job.bullets.forEach((b) => ul.appendChild(li(b)));
+        exp.appendChild(card);
+      });
+
+      // Projects grid
+      const gridLLM = el("projectGridLLM");
+      const gridCV = el("projectGridCV");
+      gridLLM.innerHTML = "";
+      gridCV.innerHTML = "";
+      const renderProjectCard = (p) => {
+        const card = document.createElement("a");
+        card.href = p.link;
+        card.target = "_blank";
+        card.rel = "noreferrer";
+        card.className =
+          "group rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/10 transition";
+        const tags = (p.tags || []).map(t => `<span class="text-xs rounded-full border border-white/10 bg-white/5 px-2 py-1">${esc(t)}</span>`).join("");
+        const media = p.media ? `
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/40 h-56 sm:h-60 md:h-64 lg:h-72">
+            ${p.media.type === "video"
+              ? `<video class="h-full w-full object-cover" src="${esc(p.media.src)}" autoplay muted loop playsinline></video>`
+              : `<img class="h-full w-full object-cover" src="${esc(p.media.src)}" alt="${esc(p.media.alt || p.name)}" />`}
+          </div>
+        ` : "";
+        const details = p.details ? `<p class="mt-3 text-sm text-slate-300 leading-relaxed">${esc(p.details)}</p>` : "";
+        const body = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="text-lg font-semibold group-hover:text-slate-900 dark:group-hover:text-white">${esc(p.name)}</div>
+            <i data-feather="arrow-up-right" class="h-4 w-4 text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white"></i>
+          </div>
+          <p class="mt-2 text-sm text-slate-200 leading-relaxed">${esc(p.desc)}</p>
+          ${details}
+          <div class="mt-4 flex flex-wrap gap-2">${tags}</div>
+          ${Array.isArray(p.refs) && p.refs.length ? `
+            <div class="mt-4 flex flex-wrap gap-3 text-xs text-slate-300">
+              ${p.refs.map(r => `<span>${esc(r.label)}: <span class="underline">${esc(r.url)}</span></span>`).join("")}
+            </div>
+          ` : ""}
+        `;
+        card.innerHTML = p.media
+          ? `<div class="grid gap-5 md:grid-cols-[320px_1fr] lg:grid-cols-[360px_1fr] md:items-start">${media}<div>${body}</div></div>`
+          : body;
+        return card;
+      };
+      DATA.projects.forEach((p) => {
+        if (p.area === "LLM") gridLLM.appendChild(renderProjectCard(p));
+        if (p.area === "CV") gridCV.appendChild(renderProjectCard(p));
+      });
+
+      // Publications
+      el("pubAllLink").href = DATA.scholar;
+      const pubs = el("pubList");
+      pubs.innerHTML = "";
+      DATA.publications.forEach((p) => {
+        const card = document.createElement("a");
+        card.href = p.link;
+        card.target = "_blank";
+        card.rel = "noreferrer";
+        card.className =
+          "group rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/10 transition";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold group-hover:text-slate-900 dark:group-hover:text-white">${esc(p.title)}</div>
+              <div class="mt-1 text-sm text-slate-300">${esc(p.venue)}</div>
+              ${p.note ? `<div class="mt-2 text-xs text-slate-200">${esc(p.note)}</div>` : ""}
+            </div>
+            <i data-feather="external-link" class="h-4 w-4 text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white"></i>
+          </div>
+        `;
+        pubs.appendChild(card);
+      });
+
+      // Teaching + supervision
+      const teach = el("teachingList");
+      teach.innerHTML = "";
+      DATA.teaching.forEach((t) => teach.appendChild(li(t)));
+
+      const sup = el("supervisionList");
+      sup.innerHTML = "";
+      DATA.supervision.forEach((t) => sup.appendChild(li(t)));
+
+      // Footer year
+      el("year").textContent = new Date().getFullYear();
+
+      // Feather icons re-render
+      feather.replace();
+    }
+
+    // =========================
+    // Theme toggle
+    // =========================
+    function initTheme() {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light") document.documentElement.classList.remove("dark");
+      if (saved === "dark") document.documentElement.classList.add("dark");
+
+      // Default: light
+      if (!saved) document.documentElement.classList.remove("dark");
+
+      el("themeBtn").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      });
+    }
+
+    // =========================
+    // Contact form mailto
+    // =========================
+    function initContactForm() {
+      el("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = el("nameInput").value.trim();
+        const from = el("emailInput").value.trim();
+        const subject = el("subjectInput").value.trim() || "Collaboration / Inquiry";
+        const msg = el("messageInput").value.trim();
+
+        const body =
+`Hi Safouane,
+
+${msg}
+
+—
+${name}${from ? " (" + from + ")" : ""}`;
+        const url = `mailto:${encodeURIComponent(DATA.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = url;
+      });
+    }
+
+    // Boot
+    initTheme();
+    render();
+    initContactForm();
+  </script>
+</body>
+</html>
